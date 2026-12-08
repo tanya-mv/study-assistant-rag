@@ -1,12 +1,18 @@
 import re
 
 def clean_text(text):
-    text=text.strip()
-    text=re.sub(r"\s+"," ",text)
-    return text
+    """Normalize whitespace while preserving paragraph breaks."""
 
-sample = "   Retrieval\n\nAugmented     Generation   "
+    # Normalize Windows and Mac line endings
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
 
-result = clean_text(sample)
+    # Replace spaces and tabs, but preserve newlines
+    text = re.sub(r"[ \t]+", " ", text)
 
-print(result)
+    # Remove spaces immediately before and after newlines
+    text = re.sub(r" *\n *", "\n", text)
+
+    # Preserve paragraph breaks, but remove excessive blank lines
+    text = re.sub(r"\n{3,}", "\n\n", text)
+
+    return text.strip()
