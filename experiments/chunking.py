@@ -94,3 +94,11 @@ print(chunks[0])
 
 print("\nLast chunk:")
 print(chunks[-1])
+
+# Save generated chunks as JSON
+output_path = PROJECT_ROOT / "data" / "chunks.json"
+
+with open(output_path, "w", encoding="utf-8") as file:
+    json.dump(chunks, file, ensure_ascii=False, indent=4)
+
+print("\nChunks saved successfully!")
